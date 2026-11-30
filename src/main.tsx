@@ -6,6 +6,7 @@ import Gallery from './gallery.tsx'
 import Login from './login.tsx'
 import Meme from './meme.tsx'
 import Editor from './editor.tsx'
+import NotFound from './notFound.tsx'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
@@ -16,6 +17,7 @@ createRoot(document.getElementById('root')!).render(
         <Route path="/meme" element={<Meme />} />
         <Route path="/editor" element={<Editor />} />
         <Route path="/gallery" element={<Gallery />} />
+        <Route path="*" element={<NotFound />} />
       </Routes>
     </BrowserRouter>
   </StrictMode>
