@@ -1,10 +1,22 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
 import './index.css'
-import App from './App.tsx'
+import Gallery from './gallery.tsx'
+import Login from './login.tsx'
+import Meme from './meme.tsx'
+import Editor from './editor.tsx'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <App />
-  </StrictMode>,
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<Navigate to="/editor" replace />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/meme" element={<Meme />} />
+        <Route path="/editor" element={<Editor />} />
+        <Route path="/gallery" element={<Gallery />} />
+      </Routes>
+    </BrowserRouter>
+  </StrictMode>
 )
