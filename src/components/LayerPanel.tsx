@@ -15,7 +15,13 @@ import {
 } from "@/utils/imageUploadRule";
 import { TEXT_LAYER_LIMITS } from "@/utils/textLayerRules";
 
-export const LayerPanel = ({ onDownload }: { onDownload: () => void }) => {
+export const LayerPanel = ({
+  onDownload,
+  onShare,
+}: {
+  onDownload: () => void;
+  onShare: () => void;
+}) => {
   const [error, setError] = useState<string | null>(null);
 
   const image = useEditorStore((state) => state.image);
@@ -161,6 +167,10 @@ export const LayerPanel = ({ onDownload }: { onDownload: () => void }) => {
 
       <Button variant="secondary" disabled={!image} onClick={onDownload}>
         Download
+      </Button>
+
+      <Button disabled={!image} onClick={onShare}>
+        Share
       </Button>
     </div>
   );
