@@ -4,6 +4,7 @@ import { BrowserRouter, Routes, Route, Navigate } from "react-router";
 import "@fontsource/anton";
 
 import "@/index.css";
+import AppLayout from "@/components/AppLayout";
 import Gallery from "@/gallery.tsx";
 import Login from "@/login.tsx";
 import Meme from "@/meme.tsx";
@@ -16,12 +17,14 @@ createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <BrowserRouter>
       <Routes>
-        <Route path="/" element={<Navigate to="/editor" replace />} />
-        <Route path="/login" element={<Login />} />
-        <Route path="/meme/:id" element={<Meme />} />
-        <Route path="/editor" element={<Editor />} />
-        <Route path="/gallery" element={<Gallery />} />
-        <Route path="*" element={<NotFound />} />
+        <Route element={<AppLayout />}>
+          <Route path="/" element={<Navigate to="/editor" replace />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/meme/:id" element={<Meme />} />
+          <Route path="/editor" element={<Editor />} />
+          <Route path="/gallery" element={<Gallery />} />
+          <Route path="*" element={<NotFound />} />
+        </Route>
       </Routes>
     </BrowserRouter>
   </StrictMode>,
