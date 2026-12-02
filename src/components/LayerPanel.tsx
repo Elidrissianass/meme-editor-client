@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Info } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -29,6 +30,8 @@ export const LayerPanel = ({
   saveError: string | null;
 }) => {
   const [error, setError] = useState<string | null>(null);
+
+  const [showRules, setShowRules] = useState(false);
 
   const image = useEditorStore((state) => state.image);
   const layers = useEditorStore((state) => state.layers);
@@ -76,9 +79,43 @@ export const LayerPanel = ({
   };
 
   return (
-    <div className="flex w-80 flex-col gap-4">
+    <div className="flex flex-col gap-4 rounded-xl border p-4">
       <div className="grid gap-2">
-        <Label htmlFor="file">Image</Label>
+        <div className="flex items-center gap-2">
+          <Label htmlFor="file">Image</Label>
+          <span className="group relative">
+            <button
+              type="button"
+              aria-label="Upload rules"
+              className="text-muted-foreground"
+              onClick={() => setShowRules((open) => !open)}
+            >
+              <Info className="size-4" />
+            </button>
+            <span
+              role="tooltip"
+              className={`absolute left-0 top-6 z-10 w-64 rounded-lg border bg-card p-3 text-xs shadow-md group-hover:visible ${
+                showRules ? "visible" : "invisible"
+              }`}
+            >
+              <ul className="list-disc space-y-1 pl-4">
+                <li>JPEG, PNG or WebP</li>
+                <li>
+                  Max {IMAGE_UPLOAD_LIMITS.maxFileSizeBytes / (1024 * 1024)} MB
+                </li>
+                <li>Min {IMAGE_UPLOAD_LIMITS.minSide} px per side</li>
+                <li>
+                  Max {IMAGE_UPLOAD_LIMITS.maxPixels / 1_000_000} megapixels
+                </li>
+                <li>
+                  Scaled so the longest side is{" "}
+                  {IMAGE_UPLOAD_LIMITS.maxLongestSide} px
+                </li>
+              </ul>
+            </span>
+          </span>
+        </div>
+
         <Input
           id="file"
           type="file"
@@ -86,7 +123,7 @@ export const LayerPanel = ({
           onChange={onFile}
         />
         {error && (
-          <p role="alert" className="text-sm text-destructive text-red-500">
+          <p role="alert" className="text-sm text-red-500">
             {error}
           </p>
         )}

@@ -37,8 +37,10 @@ export default function EditorPage() {
   }
 
   return (
-    <div className="flex gap-6 p-6">
-      <MemeCanvas ref={stageRef} />
+    <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_20rem]">
+      <div className="rounded-xl border bg-muted/40 p-3">
+        <MemeCanvas ref={stageRef} />
+      </div>
       <LayerPanel
         onDownload={download}
         onShare={share}

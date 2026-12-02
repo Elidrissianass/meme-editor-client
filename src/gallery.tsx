@@ -58,10 +58,10 @@ export default function Gallery() {
   }
 
   if (items.length === 0) {
-    if (loading) return <p className="p-6">Loading…</p>;
+    if (loading) return <p>Loading…</p>;
     if (error) {
       return (
-        <div className="grid max-w-sm gap-3 p-6">
+        <div className="grid max-w-sm gap-3">
           <p role="alert" className="text-red-500">
             {error}
           </p>
@@ -70,7 +70,7 @@ export default function Gallery() {
       );
     }
     return (
-      <div className="grid gap-2 p-6">
+      <div className="grid gap-2">
         <p>No memes yet.</p>
         <Link to="/editor" className="underline">
           Make the first one
@@ -80,18 +80,19 @@ export default function Gallery() {
   }
 
   return (
-    <div className="grid gap-4 p-6">
-      <ul className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
+    <div className="grid gap-4">
+      <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
         {items.map((meme) => (
           <li key={meme.id} className="grid gap-1">
-            <Link to={`/meme/${meme.id}`}>
+            <Link
+              to={`/meme/${meme.id}`}
+              className="block overflow-hidden rounded-xl border bg-muted"
+            >
               <img
                 src={memeImageUrl(meme.id)}
-                width={meme.width}
-                height={meme.height}
                 alt="Meme"
                 loading="lazy"
-                className="h-auto w-full rounded-lg"
+                className="aspect-square w-full object-cover transition-transform hover:scale-105"
               />
             </Link>
             <time

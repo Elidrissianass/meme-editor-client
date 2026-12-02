@@ -1,7 +1,6 @@
 import type { RefObject } from "react";
 import type Konva from "konva";
 import { useEditorStore } from "@/store/editorStore";
-import { displayScale } from "@/utils/canvasRules";
 import { downloadBlob } from "@/utils/download";
 
 export const useMemeExport = (stageRef: RefObject<Konva.Stage | null>) => {
@@ -15,7 +14,7 @@ export const useMemeExport = (stageRef: RefObject<Konva.Stage | null>) => {
     let dataUrl: string;
     try {
       dataUrl = stage.toDataURL({
-        pixelRatio: 1 / displayScale(image.width),
+        pixelRatio: image.width / stage.width(),
         mimeType: image.type,
         quality: 0.92,
       });
