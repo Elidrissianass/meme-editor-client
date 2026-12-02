@@ -14,9 +14,14 @@ export type MemePage = {
   nextCursor: string | null;
 };
 
-export const listMemes = (cursor?: string | null) => {
-  const query = cursor ? `?cursor=${encodeURIComponent(cursor)}` : "";
-  return request<MemePage>(`${ENDPOINTS.memes}${query}`);
+export const listMemes = (cursor?: string | null, limit?: number) => {
+  const params = new URLSearchParams();
+  if (cursor) params.set("cursor", cursor);
+  if (limit) params.set("limit", String(limit));
+  const query = params.toString();
+  return request<MemePage>(
+    query ? `${ENDPOINTS.memes}?${query}` : ENDPOINTS.memes,
+  );
 };
 
 export const getMeme = async (id: string) =>
