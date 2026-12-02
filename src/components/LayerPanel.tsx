@@ -18,9 +18,15 @@ import { TEXT_LAYER_LIMITS } from "@/utils/textLayerRules";
 export const LayerPanel = ({
   onDownload,
   onShare,
+  onSave,
+  saving,
+  saveError,
 }: {
   onDownload: () => void;
   onShare: () => void;
+  onSave: () => void;
+  saving: boolean;
+  saveError: string | null;
 }) => {
   const [error, setError] = useState<string | null>(null);
 
@@ -172,6 +178,15 @@ export const LayerPanel = ({
       <Button disabled={!image} onClick={onShare}>
         Share
       </Button>
+
+      <Button disabled={!image || saving} onClick={onSave}>
+        {saving ? "Saving…" : "Save & get link"}
+      </Button>
+      {saveError && (
+        <p role="alert" className="text-sm text-red-500">
+          {saveError}
+        </p>
+      )}
     </div>
   );
 };

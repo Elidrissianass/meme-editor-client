@@ -2,6 +2,7 @@ import type { RefObject } from "react";
 import type Konva from "konva";
 import { useEditorStore } from "@/store/editorStore";
 import { displayScale } from "@/utils/canvasRules";
+import { downloadBlob } from "@/utils/download";
 
 export const useMemeExport = (stageRef: RefObject<Konva.Stage | null>) => {
   const image = useEditorStore((state) => state.image);
@@ -35,11 +36,7 @@ export const useMemeExport = (stageRef: RefObject<Konva.Stage | null>) => {
   async function download() {
     const file = await renderFile();
     if (!file) return;
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(file);
-    a.download = file.name;
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    downloadBlob(file, file.name);
   }
 
   function confirmDownloadFallback(reason: string) {
@@ -63,5 +60,5 @@ export const useMemeExport = (stageRef: RefObject<Konva.Stage | null>) => {
     }
   }
 
-  return { download, share };
+  return { download, share, renderFile };
 };
