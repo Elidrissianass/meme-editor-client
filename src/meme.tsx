@@ -95,7 +95,7 @@ export default function Meme() {
   if (error || !meme) {
     return (
       <div className="grid max-w-sm gap-3">
-        <p role="alert" className="text-red-500">
+        <p role="alert" className="text-destructive">
           {error ?? "Something went wrong."}
         </p>
         <Button onClick={retry}>Retry</Button>
@@ -164,7 +164,7 @@ export default function Meme() {
       </div>
 
       {actionError && (
-        <p role="alert" className="text-sm text-red-500">
+        <p role="alert" className="text-sm text-destructive">
           {actionError}
         </p>
       )}

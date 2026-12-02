@@ -1,7 +1,13 @@
+import { Link } from "react-router";
+import { buttonVariants } from "@/components/ui/button";
+
 export default function NotFound() {
   return (
-    <div className="flex flex-col items-center justify-center h-screen">
-      <h1 className="text-4xl font-bold mb-4">404 - Page Not Found</h1>
+    <div className="grid justify-items-center gap-4 py-24 text-center">
+      <h1 className="text-4xl font-bold">404 - Page Not Found</h1>
+      <Link to="/editor" className={buttonVariants({ variant: "outline" })}>
+        Go to the editor
+      </Link>
     </div>
   );
 }

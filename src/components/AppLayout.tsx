@@ -14,7 +14,7 @@ export default function AppLayout() {
   const clearSession = useSessionStore((state) => state.clearSession);
 
   return (
-    <div className="min-h-screen bg-primary-">
+    <div className="min-h-screen">
       <header className="border-b">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3">
           <nav className="flex items-center gap-4 sm:gap-6">

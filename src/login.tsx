@@ -1,6 +1,7 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { FormEvent } from "react";
 import { Link, useLocation, useNavigate } from "react-router";
+
 import { requestCode, verifyCode } from "@/api/auth";
 import { ApiError } from "@/api/client";
 import { Button } from "@/components/ui/button";
@@ -25,6 +26,14 @@ export default function Login() {
   const session = useSessionStore((state) => state.session);
   const setSession = useSessionStore((state) => state.setSession);
 
+  const [cooldown, setCooldown] = useState(0);
+
+  useEffect(() => {
+    if (cooldown <= 0) return;
+    const timer = setTimeout(() => setCooldown((seconds) => seconds - 1), 1000);
+    return () => clearTimeout(timer);
+  }, [cooldown]);
+
   const [step, setStep] = useState<"email" | "code">("email");
   const [email, setEmail] = useState("");
   const [code, setCode] = useState("");
@@ -40,6 +49,7 @@ export default function Login() {
     try {
       await requestCode(email);
       setCode("");
+      setCooldown(60);
       setStep("code");
     } catch (err) {
       setError(errorMessage(err));
@@ -68,7 +78,7 @@ export default function Login() {
 
   if (session) {
     return (
-      <div className="mx-auto grid max-w-sm gap-3 p-6">
+      <div className="mx-auto grid max-w-sm gap-3">
         <p>Logged in as {session.user.email}.</p>
         <Link to="/editor" className="underline">
           Go to the editor
@@ -78,9 +88,8 @@ export default function Login() {
   }
 
   return (
-    <div className="mx-auto grid max-w-sm gap-4 p-6">
+    <div className="mx-auto mt-8 grid max-w-sm gap-4 rounded-xl border p-6">
       <h1 className="text-2xl font-bold">Log in</h1>
-
       {step === "email" ? (
         <form onSubmit={sendCode} className="grid gap-3">
           <Label htmlFor="email">Email</Label>
@@ -117,11 +126,11 @@ export default function Login() {
           <div className="flex justify-between text-sm">
             <button
               type="button"
-              className="underline"
-              disabled={loading}
+              className="underline disabled:no-underline disabled:opacity-50"
+              disabled={loading || cooldown > 0}
               onClick={() => sendCode()}
             >
-              Resend code
+              {cooldown > 0 ? `Resend in ${cooldown}s` : "Resend code"}
             </button>
             <button type="button" className="underline" onClick={changeEmail}>
               Use another email
@@ -129,16 +138,9 @@ export default function Login() {
           </div>
         </form>
       )}
-
       {error && (
-        <p role="alert" className="text-sm text-red-500">
+        <p role="alert" className="text-sm text-destructive">
           {error}
-        </p>
-      )}
-
-      {import.meta.env.DEV && (
-        <p className="text-xs text-muted-foreground">
-          Dev: the code is printed in the server console (or the Railway logs).
         </p>
       )}
     </div>

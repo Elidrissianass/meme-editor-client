@@ -41,6 +41,7 @@ export const LayerPanel = ({
   const updateLayer = useEditorStore((state) => state.updateLayer);
   const removeLayer = useEditorStore((state) => state.removeLayer);
   const layer = layers.find((item) => item.id === selectedId);
+  const selectLayer = useEditorStore((state) => state.selectLayer);
 
   function onFile(e: React.ChangeEvent<HTMLInputElement>) {
     const input = e.target;
@@ -123,7 +124,7 @@ export const LayerPanel = ({
           onChange={onFile}
         />
         {error && (
-          <p role="alert" className="text-sm text-red-500">
+          <p role="alert" className="text-sm text-destructive">
             {error}
           </p>
         )}
@@ -135,6 +136,26 @@ export const LayerPanel = ({
       >
         Add text
       </Button>
+
+      {layers.length > 0 && (
+        <ul className="grid gap-1">
+          {layers.map((item, index) => (
+            <li key={item.id}>
+              <button
+                type="button"
+                onClick={() => selectLayer(item.id)}
+                className={`w-full truncate rounded-lg border px-3 py-1.5 text-left text-sm uppercase ${
+                  item.id === selectedId
+                    ? "border-primary bg-muted"
+                    : "hover:bg-muted"
+                }`}
+              >
+                {index + 1}. {item.text || "(empty)"}
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
 
       {layer && (
         <div className="grid gap-3">
@@ -208,19 +229,23 @@ export const LayerPanel = ({
         </div>
       )}
 
-      <Button variant="secondary" disabled={!image} onClick={onDownload}>
-        Download
-      </Button>
-
-      <Button disabled={!image} onClick={onShare}>
-        Share
-      </Button>
-
-      <Button disabled={!image || saving} onClick={onSave}>
-        {saving ? "Saving…" : "Save & get link"}
-      </Button>
+      <div className="grid grid-cols-2 gap-2">
+        <Button variant="secondary" disabled={!image} onClick={onDownload}>
+          Download
+        </Button>
+        <Button variant="secondary" disabled={!image} onClick={onShare}>
+          Share
+        </Button>
+        <Button
+          className="col-span-2"
+          disabled={!image || saving}
+          onClick={onSave}
+        >
+          {saving ? "Saving…" : "Save & get link"}
+        </Button>
+      </div>
       {saveError && (
-        <p role="alert" className="text-sm text-red-500">
+        <p role="alert" className="text-sm text-destructive">
           {saveError}
         </p>
       )}

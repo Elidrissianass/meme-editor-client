@@ -62,7 +62,7 @@ export default function Gallery() {
     if (error) {
       return (
         <div className="grid max-w-sm gap-3">
-          <p role="alert" className="text-red-500">
+          <p role="alert" className="text-destructive">
             {error}
           </p>
           <Button onClick={retry}>Retry</Button>
@@ -107,7 +107,7 @@ export default function Gallery() {
 
       {error && (
         <div className="flex items-center gap-3">
-          <p role="alert" className="text-sm text-red-500">
+          <p role="alert" className="text-sm text-destructive">
             {error}
           </p>
           <Button variant="outline" size="sm" onClick={retry}>
