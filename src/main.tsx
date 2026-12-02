@@ -1,6 +1,6 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router";
 import "@fontsource/anton";
 
 import "@/index.css";
@@ -18,7 +18,7 @@ createRoot(document.getElementById("root")!).render(
       <Routes>
         <Route path="/" element={<Navigate to="/editor" replace />} />
         <Route path="/login" element={<Login />} />
-        <Route path="/meme" element={<Meme />} />
+        <Route path="/meme/:id" element={<Meme />} />
         <Route path="/editor" element={<Editor />} />
         <Route path="/gallery" element={<Gallery />} />
         <Route path="*" element={<NotFound />} />
