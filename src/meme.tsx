@@ -1,5 +1,8 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router";
+
+import { Input } from "@/components/ui/input";
+
 import { ApiError } from "@/api/client";
 import { getMeme, memeImageUrl } from "@/api/memes";
 import type { Meme as MemeData } from "@/api/memes";
@@ -87,11 +90,11 @@ export default function Meme() {
   }
 
   if (notFound) return <NotFound />;
-  if (loading) return <p className="p-6">Loading…</p>;
+  if (loading) return <p>Loading…</p>;
 
   if (error || !meme) {
     return (
-      <div className="grid max-w-sm gap-3 p-6">
+      <div className="grid max-w-sm gap-3">
         <p role="alert" className="text-red-500">
           {error ?? "Something went wrong."}
         </p>
@@ -104,20 +107,28 @@ export default function Meme() {
   const linkClass = buttonVariants({ variant: "outline" });
 
   return (
-    <div className="grid gap-4 p-6">
-      <img
-        src={memeImageUrl(meme.id)}
-        width={meme.width}
-        height={meme.height}
-        alt="Meme"
-        className="h-auto max-w-full"
-      />
+    <div className="mx-auto grid max-w-2xl gap-4">
+      <div className="flex justify-center rounded-xl border bg-muted/40 p-2">
+        <img
+          src={memeImageUrl(meme.id)}
+          width={meme.width}
+          height={meme.height}
+          alt="Meme"
+          className="max-h-[70vh] w-auto max-w-full rounded-lg"
+        />
+      </div>
+
+      <div className="flex gap-2">
+        <Input
+          readOnly
+          value={window.location.href}
+          onFocus={(e) => e.target.select()}
+        />
+        <Button onClick={copyLink}>{copied ? "Copied!" : "Copy"}</Button>
+      </div>
 
       <div className="flex flex-wrap gap-2">
         <Button onClick={download}>Download</Button>
-        <Button variant="secondary" onClick={copyLink}>
-          {copied ? "Copied!" : "Copy link"}
-        </Button>
         {typeof navigator.share === "function" && (
           <Button variant="secondary" onClick={nativeShare}>
             Share
@@ -147,6 +158,9 @@ export default function Meme() {
         >
           WhatsApp
         </a>
+        <Link to="/editor" className={linkClass}>
+          Make your own
+        </Link>
       </div>
 
       {actionError && (
@@ -154,10 +168,6 @@ export default function Meme() {
           {actionError}
         </p>
       )}
-
-      <Link to="/editor" className="underline">
-        Make your own
-      </Link>
     </div>
   );
 }
